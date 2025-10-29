@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="page-header">
+  <a class="back-btn" href="{{ url_for('dashboard') }}">← Voltar</a>
+  <div>
+    <h2>Gestão de Fornecedores</h2>
+    <p class="muted">Copacabana Palace – Sistema de Gerenciamento</p>
+  </div>
+</div>
+
+<div class="toolbar">
+  <input class="search" placeholder="Buscar fornecedores…" />
+  <a class="btn btn-primary" href="#" onclick="document.getElementById('novo-forn').classList.toggle('hidden');return false;">Novo Fornecedor</a>
+ </div>
+
+<div id="novo-forn" class="card form-card hidden" style="width:auto; margin:0 0 16px 0;">
+  <form method="POST" action="{{ url_for('add_fornecedor') }}" class="form-grid">
+    <input name="nome" placeholder="Nome" required>
+    <input name="produto_fornecido" placeholder="Categoria/Serviço" required>
+    <input name="valor_pago" placeholder="Valor pendente" type="number" step="0.01" required>
+    <input name="data_pagamento" type="date" placeholder="Data pagamento" required>
+    <button type="submit" class="btn-primary">Adicionar</button>
+  </form>
+</div>
+
+<div class="list-cards">
+  {% for f in fornecedores %}
+  <div class="supplier-card">
+    <div class="supplier-main">
+      <div class="row-top">
+        <h3>{{ f.nome }}</h3>
+        {% if f.valor_pago and f.valor_pago > 0 %}
+          <span class="badge badge-warning">Ativo</span>
+        {% else %}
+          <span class="badge badge-success">Em dia</span>
+        {% endif %}
+      </div>
+      <p class="muted">Categoria: {{ f.produto_fornecido }}</p>
+      <p>Pagamento Pendente: R$ {{ '%.2f'|format(f.valor_pago or 0) }}</p>
+    </div>
+    <div class="supplier-actions">
+      {% if f.valor_pago and f.valor_pago > 0 %}
+      <a class="btn btn-accent" href="{{ url_for('pagar_fornecedor_route', id=f.id) }}">$ Pagar</a>
+      {% endif %}
+      <a class="btn btn-dark" href="#"
+         data-nome="{{ f.nome }}"
+         data-status="{% if f.valor_pago and f.valor_pago > 0 %}Ativo{% else %}Em dia{% endif %}"
+         data-categoria="{{ f.produto_fornecido }}"
+         data-valor="{{ '%.2f'|format(f.valor_pago or 0) }}"
+         data-data="{{ f.data_pagamento }}"
+         onclick="abrirDetalhesFornecedor(this); return false;">👁 Ver Detalhes</a>
+      <a class="btn btn-outline" href="{{ url_for('edit_fornecedor', id=f.id) }}">✏️ Editar</a>
+      <a class="btn btn-outline-danger" href="{{ url_for('del_fornecedor', id=f.id) }}">🗑 Excluir</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- Modal Detalhes Fornecedor -->
+<div id="modal-detalhes" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Detalhes do Fornecedor</h3>
+      <button class="modal-close" onclick="fecharModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="detail-row"><span class="detail-label">Nome</span><span id="det-nome"></span></div>
+      <div class="detail-row"><span class="detail-label">Status</span><span id="det-status"></span></div>
+      <div class="detail-row"><span class="detail-label">Categoria/Serviço</span><span id="det-categoria"></span></div>
+      <div class="detail-row"><span class="detail-label">Pagamento Pendente</span><span id="det-valor"></span></div>
+      <div class="detail-row"><span class="detail-label">Data de Pagamento</span><span id="det-data"></span></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-primary" onclick="fecharModal()">Fechar</button>
+    </div>
+  </div>
+ </div>
+
+<script>
+  function abrirDetalhesFornecedor(el){
+    document.getElementById('det-nome').textContent = el.dataset.nome;
+    document.getElementById('det-status').textContent = el.dataset.status;
+    document.getElementById('det-categoria').textContent = el.dataset.categoria;
+    document.getElementById('det-valor').textContent = 'R$ ' + el.dataset.valor;
+    document.getElementById('det-data').textContent = el.dataset.data;
+    document.getElementById('modal-detalhes').classList.remove('hidden');
+  }
+  function fecharModal(){
+    document.getElementById('modal-detalhes').classList.add('hidden');
+  }
+  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') fecharModal(); });
+  document.getElementById('modal-detalhes')?.addEventListener('click', (e)=>{ if(e.target.id==='modal-detalhes') fecharModal(); });
+</script>
+
+{% endblock %}

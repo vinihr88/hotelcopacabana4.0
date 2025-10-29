@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="page-header">
+  <a class="back-btn" href="{{ url_for('produtos') }}">← Voltar</a>
+  <div>
+    <h2>Produto: {{ produto.nome }}</h2>
+    <p class="muted">Detalhes do item em estoque</p>
+  </div>
+  <a class="btn btn-outline" href="{{ url_for('edit_produto', id=produto.id) }}">✏️ Editar</a>
+  <a class="btn btn-outline-danger" href="{{ url_for('del_produto', id=produto.id) }}">🗑 Excluir</a>
+</div>
+
+<div class="card" style="max-width: 720px;">
+  <div class="item-main">
+    <div class="row-top">
+      <h3>{{ produto.nome }}</h3>
+      <span class="badge badge-success">Em estoque</span>
+    </div>
+    <p class="muted">Quantidade: {{ produto.quantidade }}</p>
+    <p>Preço: R$ {{ '%.2f'|format(produto.preco or 0) }}</p>
+  </div>
+  <div class="item-actions">
+    <a class="btn btn-dark" href="{{ url_for('produtos') }}">← Voltar à lista</a>
+  </div>
+</div>
+
+{% endblock %}

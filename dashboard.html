@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="welcome">
+  <h2>Bem-vindo ao Sistema</h2>
+  <p class="muted">Gerencie funcionários, produtos e fornecedores de forma eficiente</p>
+</div>
+
+<div class="features-grid">
+  <div class="feature-card">
+    <div class="feature-top">
+      <span class="feature-icon feature-gray">👥</span>
+      <div>
+        <h3>Funcionários</h3>
+        <p class="muted">Gerencie o cadastro e controle de funcionários do hotel</p>
+      </div>
+    </div>
+    <a class="btn btn-dark feature-action" href="{{ url_for('funcionarios') }}">Acessar</a>
+  </div>
+
+  <div class="feature-card">
+    <div class="feature-top">
+      <span class="feature-icon feature-yellow">📦</span>
+      <div>
+        <h3>Produtos</h3>
+        <p class="muted">Controle o estoque e gestão de produtos do hotel</p>
+      </div>
+    </div>
+    <a class="btn btn-dark feature-action" href="{{ url_for('produtos') }}">Acessar</a>
+  </div>
+
+  <div class="feature-card">
+    <div class="feature-top">
+      <span class="feature-icon feature-gray">🚚</span>
+      <div>
+        <h3>Fornecedores</h3>
+        <p class="muted">Gerencie pagamentos e cadastro de fornecedores</p>
+      </div>
+    </div>
+    <a class="btn btn-dark feature-action" href="{{ url_for('fornecedores') }}">Acessar</a>
+  </div>
+</div>
+
+{% endblock %}

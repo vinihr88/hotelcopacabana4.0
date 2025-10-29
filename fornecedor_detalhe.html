@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="page-header">
+  <a class="back-btn" href="{{ url_for('fornecedores') }}">← Voltar</a>
+  <div>
+    <h2>Fornecedor: {{ fornecedor.nome }}</h2>
+    <p class="muted">Detalhes do cadastro e pagamento</p>
+  </div>
+  <a class="btn btn-outline" href="{{ url_for('edit_fornecedor', id=fornecedor.id) }}">✏️ Editar</a>
+  <a class="btn btn-outline-danger" href="{{ url_for('del_fornecedor', id=fornecedor.id) }}">🗑 Excluir</a>
+ </div>
+
+<div class="card" style="max-width: 720px;">
+  <div class="item-main">
+    <div class="row-top">
+      <h3>{{ fornecedor.nome }}</h3>
+      {% if fornecedor.valor_pago and fornecedor.valor_pago > 0 %}
+        <span class="badge badge-warning">Ativo</span>
+      {% else %}
+        <span class="badge badge-success">Em dia</span>
+      {% endif %}
+    </div>
+    <p class="muted">Categoria/Serviço: {{ fornecedor.produto_fornecido }}</p>
+    <p>Pagamento pendente: R$ {{ '%.2f'|format(fornecedor.valor_pago or 0) }}</p>
+    <p>Data de pagamento: {{ fornecedor.data_pagamento }}</p>
+  </div>
+  <div class="item-actions">
+    {% if fornecedor.valor_pago and fornecedor.valor_pago > 0 %}
+      <a class="btn btn-accent" href="{{ url_for('pagar_fornecedor_route', id=fornecedor.id) }}">$ Pagar</a>
+    {% endif %}
+    <a class="btn btn-dark" href="{{ url_for('fornecedores') }}">← Voltar à lista</a>
+  </div>
+</div>
+
+{% endblock %}

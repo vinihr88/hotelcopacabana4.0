@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="page-header">
+  <a class="back-btn" href="{{ url_for('funcionarios') }}">← Voltar</a>
+  <div>
+    <h2>Editar Funcionário</h2>
+    <p class="muted">Atualize os dados do colaborador</p>
+  </div>
+</div>
+
+<div class="card form-card" style="max-width: 720px;">
+  <form method="POST" class="form-grid">
+    <input name="nome" placeholder="Nome" value="{{ funcionario.nome }}" required>
+    <input name="cargo" placeholder="Cargo" value="{{ funcionario.cargo }}" required>
+    <input name="salario" placeholder="Salário" type="number" step="0.01" value="{{ funcionario.salario }}" required>
+    <input name="turno" placeholder="Turno" value="{{ funcionario.turno }}" required>
+    <button type="submit" class="btn-primary">Salvar</button>
+  </form>
+</div>
+
+{% endblock %}

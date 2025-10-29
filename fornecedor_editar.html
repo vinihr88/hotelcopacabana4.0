@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="page-header">
+  <a class="back-btn" href="{{ url_for('fornecedores') }}">← Voltar</a>
+  <div>
+    <h2>Editar Fornecedor</h2>
+    <p class="muted">Atualize os dados e salve</p>
+  </div>
+</div>
+
+<div class="card form-card" style="max-width: 720px;">
+  <form method="POST" class="form-grid">
+    <input name="nome" placeholder="Nome" value="{{ fornecedor.nome }}" required>
+    <input name="produto_fornecido" placeholder="Categoria/Serviço" value="{{ fornecedor.produto_fornecido }}" required>
+    <input name="valor_pago" placeholder="Valor pendente" type="number" step="0.01" value="{{ fornecedor.valor_pago }}" required>
+    <input name="data_pagamento" type="date" placeholder="Data pagamento" value="{{ fornecedor.data_pagamento }}" required>
+    <button type="submit" class="btn-primary">Salvar</button>
+  </form>
+</div>
+
+{% endblock %}
